@@ -1,0 +1,50 @@
+{% extends 'detection_app/base.html' %}
+
+{% block page_title %}Detection History{% endblock %}
+
+{% block content %}
+<div class="glass-card">
+    <div class="card-header">
+        <h2 class="card-title">Detection History</h2>
+        <p class="card-subtitle">All your profile analysis results</p>
+    </div>
+
+    {% if detections %}
+    <div style="overflow-x: auto;">
+        <table class="history-table">
+            <thead>
+                <tr>
+                    <th>Username</th>
+                    <th>Result</th>
+                    <th>Confidence</th>
+                    <th>Timestamp</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for detection in detections %}
+                <tr>
+                    <td class="username-cell">@{{ detection.username }}</td>
+                    <td class="result-cell {{ detection.result }}">{{ detection.result }}</td>
+                    <td class="confidence-cell">{{ detection.confidence }}%</td>
+                    <td class="timestamp-cell">{{ detection.timestamp|date:"M d, Y - H:i" }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div style="text-align: center; padding: var(--spacing-2xl); color: var(--text-secondary);">
+        <svg width="64" height="64" viewBox="0 0 20 20" fill="currentColor"
+            style="opacity: 0.3; margin-bottom: var(--spacing-lg);">
+            <path d="M9 2a1 1 0 000 2h2a1 1 0 100-2H9z" />
+            <path fill-rule="evenodd"
+                d="M4 5a2 2 0 012-2 3 3 0 003 3h2a3 3 0 003-3 2 2 0 012 2v11a2 2 0 01-2 2H6a2 2 0 01-2-2V5zm3 4a1 1 0 000 2h.01a1 1 0 100-2H7zm3 0a1 1 0 000 2h3a1 1 0 100-2h-3zm-3 4a1 1 0 100 2h.01a1 1 0 100-2H7zm3 0a1 1 0 100 2h3a1 1 0 100-2h-3z"
+                clip-rule="evenodd" />
+        </svg>
+        <p style="font-size: 1.125rem; margin-bottom: var(--spacing-md);">No detections yet</p>
+        <p style="font-size: 0.875rem;">Start analyzing profiles to see your history here</p>
+        <a href="{% url 'detect' %}" class="btn btn-primary" style="margin-top: var(--spacing-lg);">Start Detecting</a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,52 @@
+{% extends 'detection_app/base.html' %}
+
+{% block auth_content %}
+<div class="auth-card">
+    <div class="auth-header">
+        <div class="auth-logo">FD</div>
+        <h1 class="auth-title">Create Account</h1>
+        <p class="auth-subtitle">Join FakeDetect AI to start analyzing profiles</p>
+    </div>
+
+    <form method="post">
+        {% csrf_token %}
+
+        {% if form.errors %}
+        <div
+            style="background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.3); color: var(--danger); padding: var(--spacing-md); border-radius: var(--radius-lg); margin-bottom: var(--spacing-lg); font-size: 0.875rem;">
+            {% for field in form %}
+            {% for error in field.errors %}
+            <div>{{ error }}</div>
+            {% endfor %}
+            {% endfor %}
+            {% for error in form.non_field_errors %}
+            <div>{{ error }}</div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <div class="form-group">
+            <label class="form-label">Username</label>
+            <input type="text" name="username" class="form-input" required value="{{ form.username.value|default:'' }}">
+        </div>
+
+        <div class="form-group">
+            <label class="form-label">Password</label>
+            <input type="password" name="password1" class="form-input" required>
+        </div>
+
+        <div class="form-group">
+            <label class="form-label">Confirm Password</label>
+            <input type="password" name="password2" class="form-input" required>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-large" style="width: 100%;">
+            Create Account
+        </button>
+    </form>
+
+    <div class="auth-link">
+        Already have an account? <a href="{% url 'login' %}">Sign in</a>
+    </div>
+</div>
+{% endblock %}

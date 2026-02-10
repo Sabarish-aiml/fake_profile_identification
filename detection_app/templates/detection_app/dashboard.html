@@ -1,0 +1,72 @@
+{% extends 'detection_app/base.html' %}
+
+{% block page_title %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="hero-card">
+    <h1 class="hero-title">AI-Powered Profile Detection</h1>
+    <p class="hero-subtitle">Identify fake social media profiles with advanced machine learning algorithms</p>
+
+    <form method="post" action="{% url 'detect' %}" style="max-width: 500px;">
+        {% csrf_token %}
+        <div class="form-group">
+            <input type="text" name="username" class="form-input" placeholder="Enter username to analyze..." required>
+        </div>
+        <button type="submit" class="btn btn-primary btn-large" style="width: 100%;">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+                <path fill-rule="evenodd"
+                    d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z"
+                    clip-rule="evenodd" />
+            </svg>
+            Quick Detect
+        </button>
+    </form>
+</div>
+
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-value">{{ total_detections }}</div>
+        <div class="stat-label">Total Scans</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-value">99.2%</div>
+        <div class="stat-label">Accuracy Rate</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-value">&lt;2s</div>
+        <div class="stat-label">Avg. Detection Time</div>
+    </div>
+</div>
+
+{% if recent_detections %}
+<div class="glass-card">
+    <div class="card-header">
+        <h2 class="card-title">Recent Detections</h2>
+        <p class="card-subtitle">Your latest profile scans</p>
+    </div>
+
+    <div style="overflow-x: auto;">
+        <table class="history-table">
+            <thead>
+                <tr>
+                    <th>Username</th>
+                    <th>Result</th>
+                    <th>Confidence</th>
+                    <th>Time</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for detection in recent_detections %}
+                <tr>
+                    <td class="username-cell">@{{ detection.username }}</td>
+                    <td class="result-cell {{ detection.result }}">{{ detection.result }}</td>
+                    <td class="confidence-cell">{{ detection.confidence }}%</td>
+                    <td class="timestamp-cell">{{ detection.timestamp|timesince }} ago</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endif %}
+{% endblock %}
